@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今の私にぴったりの服診断 | Mint Veil</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #FAF7F4;
+      color: #514A48;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(100%, 520px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 34px 22px 50px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      letter-spacing: 2px;
+      color: #514A48;
+      margin-bottom: 8px;
+    }
+
+    .concept {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #8D8380;
+    }
+
+    .screen {
+      display: none;
+      animation: fade .45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      text-align: center;
+      color: #AEBFBA;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: Georgia, "Yu Mincho", serif;
+      font-weight: normal;
+      text-align: center;
+      font-size: 29px;
+      line-height: 1.55;
+      margin: 0 0 20px;
+    }
+
+    .lead {
+      text-align: center;
+      font-size: 14px;
+      line-height: 2;
+      color: #756D6A;
+      margin: 0 auto 34px;
+    }
+
+    .soft-box {
+      background: #FFFDFC;
+      border: 1px solid #EEE5E1;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 30px rgba(81, 74, 72, .05);
+    }
+
+    .start-button,
+    .result-button {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 50px;
+      background: #CFA5A5;
+      color: white;
+      font-size: 16px;
+      letter-spacing: 2px;
+      padding: 18px 20px;
+      cursor: pointer;
+    }
+
+    .start-button:hover,
+    .result-button:hover {
+      opacity: .9;
+    }
+
+    .mini {
+      text-align: center;
+      color: #9B918E;
+      font-size: 11px;
+      margin-top: 16px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 35px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #9B918E;
+      margin-bottom: 9px;
+    }
+
+    .progress {
+      height: 5px;
+      background: #EDE5E1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 33.33%;
+      background: #AEBFBA;
+      border-radius: 10px;
+      transition: width .35s ease;
+    }
+
+    .question-number {
+      color: #CFA5A5;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .question {
+      text-align: center;
+      font-family: "Yu Mincho", Georgia, serif;
+      font-weight: normal;
+      font-size: 23px;
+      line-height: 1.65;
+      margin: 0 0 30px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 13px;
+    }
+
+    .choice {
+      width: 100%;
+      text-align: left;
+      background: #FFFDFC;
+      color: #514A48;
+      border: 1px solid #E8DEDA;
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .choice:hover {
+      border-color: #CFA5A5;
+      background: #FBF3F2;
+      transform: translateY(-1px);
+    }
+
+    .choice span {
+      color: #CFA5A5;
+      margin-right: 8px;
+    }
+
+    .result-card {
+      background: #FFFDFC;
+      border-radius: 26px;
+      padding: 32px 23px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(81, 74, 72, .06);
+      border: 1px solid #EEE5E1;
+    }
+
+    .result-label {
+      color: #AEBFBA;
+      letter-spacing: 2px;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .result-title {
+      font-family: "Yu Mincho", Georgia, serif;
+      font-size: 27px;
+      font-weight: normal;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+
+    .result-text {
+      font-size: 14px;
+      line-height: 2;
+      color: #756D6A;
+      margin-bottom: 28px;
+    }
+
+    .accent {
+      height: 8px;
+      width: 55px;
+      border-radius: 20px;
+      background: #EAD8D5;
+      margin: 0 auto 24px;
+    }
+
+    .restart {
+      margin-top: 20px;
+      border: none;
+      background: transparent;
+      color: #8D8380;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <header class="brand">
+      <div class="logo">Mint Veil</div>
+      <div class="concept">ママになっても、私らしく。</div>
+    </header>
+
+    <!-- START -->
+    <section id="start" class="screen active">
+
+      <div class="eyebrow">FOR MY NEW CHAPTER</div>
+
+      <h1>
+        今の私にぴったりの<br>
+        服診断
+      </h1>
+
+      <p class="lead">
+        ママになっても、好きな服を楽しみたい。<br>
+        3つの質問から、今のあなたに似合う<br>
+        Mint Veilの一着をご提案します。
+      </p>
+
+      <div class="soft-box">
+        <button class="start-button" onclick="startDiagnosis()">
+          診断をはじめる　→
+        </button>
+
+        <div class="mini">
+          3 QUESTIONS ・ 約1分
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- QUESTIONS -->
+    <section id="diagnosis" class="screen">
+
+      <div class="progress-wrap">
+
+        <div class="progress-info">
+          <span>YOUR STYLE</span>
+          <span id="progressText">1 / 3</span>
+        </div>
+
+        <div class="progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+      </div>
+
+      <div id="questionNumber" class="question-number">
+        QUESTION 01
+      </div>
+
+      <h2 id="question" class="question"></h2>
+
+      <div id="choices" class="choices"></div>
+
+    </section>
+
+
+    <!-- RESULT -->
+    <section id="result" class="screen">
+
+      <div class="eyebrow">YOUR MINT VEIL STYLE</div>
+
+      <div class="result-card">
+
+        <div class="result-label">
+          今のあなたにぴったりなのは
+        </div>
+
+        <div class="accent"></div>
+
+        <h2 id="resultTitle" class="result-title"></h2>
+
+        <p id="resultText" class="result-text"></p>
+
+        <button class="result-button">
+          おすすめの一着を見る　→
+        </button>
+
+        <button class="restart" onclick="restartDiagnosis()">
+          もう一度診断する
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+<script>
+
+const questions = [
+
+  {
+    question: "今、服を選ぶときに<br>いちばん大切にしたいことは？",
+    choices: [
+      { text: "きちんと感があって、写真にも残したい", type: "dress" },
+      { text: "普段のお出かけでも、おしゃれを楽しみたい", type: "tunic" },
+      { text: "授乳しやすく、気兼ねなく着られること", type: "easy" }
+    ]
+  },
+
+  {
+    question: "今いちばん着ていきたい<br>シーンは？",
+    choices: [
+      { text: "お宮参り・お食い初め・家族写真", type: "dress" },
+      { text: "友人とのランチ・週末のお出かけ", type: "tunic" },
+      { text: "子どもと一緒の普段のお出かけ", type: "easy" }
+    ]
+  },
+
+  {
+    question: "今日、どんな私でいたい？",
+    choices: [
+      { text: "上品で、少し特別な私", type: "dress" },
+      { text: "おしゃれを楽しんでいる私", type: "tunic" },
+      { text: "頑張りすぎず、心地よく過ごす私", type: "easy" }
+    ]
+  }
+
+];
+
+
+let currentQuestion = 0;
+
+let scores = {
+  dress: 0,
+  tunic: 0,
+  easy: 0
+};
+
+
+function showScreen(id) {
+
+  document.querySelectorAll(".screen")
+    .forEach(screen => screen.classList.remove("active"));
+
+  document.getElementById(id)
+    .classList.add("active");
+
+}
+
+
+function startDiagnosis() {
+
+  currentQuestion = 0;
+
+  scores = {
+    dress: 0,
+    tunic: 0,
+    easy: 0
+  };
+
+  showScreen("diagnosis");
+
+  renderQuestion();
+
+}
+
+
+function renderQuestion() {
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("question").innerHTML = q.question;
+
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
+
+  document.getElementById("progressText").textContent =
+    (currentQuestion + 1) + " / " + questions.length;
+
+  document.getElementById("progressBar").style.width =
+    ((currentQuestion + 1) / questions.length * 100) + "%";
+
+
+  const choices = document.getElementById("choices");
+
+  choices.innerHTML = "";
+
+
+  q.choices.forEach((choice, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "choice";
+
+    button.innerHTML =
+      "<span>" +
+      String.fromCharCode(65 + index) +
+      ".</span> " +
+      choice.text;
+
+    button.onclick = () => selectChoice(choice.type);
+
+    choices.appendChild(button);
+
+  });
+
+}
+
+
+function selectChoice(type) {
+
+  scores[type]++;
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+
+    renderQuestion();
+
+  } else {
+
+    showResult();
+
+  }
+
+}
+
+
+function showResult() {
+
+  let resultType = "dress";
+
+  if (scores.tunic > scores.dress &&
+      scores.tunic >= scores.easy) {
+
+    resultType = "tunic";
+
+  } else if (scores.easy > scores.dress &&
+             scores.easy > scores.tunic) {
+
+    resultType = "easy";
+
+  }
+
+
+  const results = {
+
+    dress: {
+      title: "特別な日の私を楽しむ<br>Bloom Dress",
+      text:
+        "きちんと感も、自分らしい可愛さも大切にしたいあなたへ。お宮参りやお食い初め、家族写真など、今しかない時間を残す日におすすめの一着です。"
+    },
+
+    tunic: {
+      title: "いつもの私にときめきを<br>Blossom Tunic",
+      text:
+        "ママになっても、おしゃれをもっと自由に楽しみたいあなたへ。ランチや週末のお出かけなど、いつもの一日を少し特別にしてくれる一着です。"
+    },
+
+    easy: {
+      title: "頑張りすぎず<br>私らしく楽しめる一着",
+      text:
+        "授乳のしやすさや動きやすさも大切。でも、おしゃれも諦めたくない。そんな今のあなたに、心地よく過ごせるMint Veilのスタイルをご提案します。"
+    }
+
+  };
+
+
+  document.getElementById("resultTitle").innerHTML =
+    results[resultType].title;
+
+  document.getElementById("resultText").textContent =
+    results[resultType].text;
+
+  showScreen("result");
+
+}
+
+
+function restartDiagnosis() {
+
+  showScreen("start");
+
+}
+
+</script>
+
+</body>
+</html>
