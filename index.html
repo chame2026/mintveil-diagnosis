@@ -6,435 +6,388 @@
 <title>今の私にぴったりの服診断｜Mint Veil</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{
+  box-sizing:border-box;
 }
 
-:root {
-  --bg: #faf7f4;
-  --card: #fffdfb;
-  --text: #514a48;
-  --sub: #8f8581;
-  --pink: #d0a3a5;
-  --pink-light: #f1e3e1;
-  --mint: #adc5c0;
-  --mint-light: #e8f0ee;
-  --line: #e9ded9;
+:root{
+  --bg:#FAF7F4;
+  --text:#4F4947;
+  --sub:#928884;
+  --pink:#CFA4A5;
+  --light-pink:#F1DFDE;
+  --mint:#AFC6C1;
+  --line:#E8DDDA;
+  --white:#FFFDFC;
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:
+    -apple-system,
+    BlinkMacSystemFont,
     "Hiragino Kaku Gothic ProN",
     "Yu Gothic",
-    "YuGothic",
     sans-serif;
-  min-height: 100%;
 }
 
-body {
-  min-height: 100vh;
+.screen{
+  display:none;
+  min-height:100svh;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+.screen.active{
+  display:block;
 }
 
-.page {
-  display: none;
-  min-height: 100vh;
+.inner{
+  width:calc(100% - 44px);
+  max-width:430px;
+  margin:0 auto;
 }
 
-.page.active {
-  display: block;
+/* ---------- TOP ---------- */
+
+.top{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:45px 0 55px;
 }
 
-/* ----------------
-   共通
----------------- */
-
-.container {
-  width: min(100% - 44px, 520px);
-  margin: 0 auto;
+.top-content{
+  width:100%;
 }
 
-.brand {
-  text-align: center;
-  padding-top: 35px;
+.brand{
+  color:var(--sub);
+  font-family:Georgia, serif;
+  font-size:13px;
+  letter-spacing:.17em;
+  margin-bottom:55px;
 }
 
-.brand-name {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: .05em;
-  line-height: 1.2;
+.symbol{
+  width:42px;
+  height:42px;
+  margin:0 auto 35px;
+  position:relative;
 }
 
-.brand-copy {
-  margin-top: 8px;
-  font-size: 10px;
-  color: var(--sub);
-  letter-spacing: .22em;
+.symbol:before,
+.symbol:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:38px;
+  height:1px;
+  background:var(--pink);
+  opacity:.8;
 }
 
-.english {
-  color: var(--mint);
-  font-size: 11px;
-  letter-spacing: .22em;
-  font-weight: 500;
+.symbol:before{
+  transform:translate(-50%,-50%) rotate(45deg);
 }
 
-.flower {
-  width: 44px;
-  height: 44px;
-  margin: 0 auto 22px;
-  position: relative;
+.symbol:after{
+  transform:translate(-50%,-50%) rotate(-45deg);
 }
 
-.flower span {
-  position: absolute;
-  width: 18px;
-  height: 28px;
-  background: var(--pink-light);
-  border-radius: 100% 100% 80% 80%;
-  left: 13px;
-  top: 8px;
-  transform-origin: 9px 14px;
+.symbol span:before,
+.symbol span:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:28px;
+  height:1px;
+  background:var(--mint);
+  opacity:.75;
 }
 
-.flower span:nth-child(1) { transform: rotate(0deg) translateY(-8px); }
-.flower span:nth-child(2) { transform: rotate(72deg) translateY(-8px); }
-.flower span:nth-child(3) { transform: rotate(144deg) translateY(-8px); }
-.flower span:nth-child(4) { transform: rotate(216deg) translateY(-8px); }
-.flower span:nth-child(5) { transform: rotate(288deg) translateY(-8px); }
-
-.flower::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--pink);
-  border-radius: 50%;
-  left: 18px;
-  top: 18px;
+.symbol span:before{
+  transform:translate(-50%,-50%) rotate(90deg);
 }
 
-.mini-line {
-  width: 34px;
-  height: 1px;
-  background: var(--pink);
-  margin: 18px auto;
-  opacity: .65;
+.symbol span:after{
+  transform:translate(-50%,-50%);
 }
 
-/* ----------------
-   TOP
----------------- */
-
-#top {
-  text-align: center;
+.english{
+  color:var(--mint);
+  font-size:11px;
+  letter-spacing:.19em;
+  margin-bottom:20px;
 }
 
-.hero {
-  min-height: calc(100vh - 100px);
-  display: flex;
-  align-items: center;
-  padding: 35px 0 80px;
+.catch{
+  margin:0;
+  font-size:18px;
+  line-height:1.85;
+  font-weight:500;
+  letter-spacing:.035em;
 }
 
-.hero-inner {
-  width: 100%;
-}
-
-.hero .english {
-  display: block;
-  margin-bottom: 20px;
-}
-
-.hero-title {
-  margin: 0;
+.catch-accent{
+  display:block;
+  color:var(--pink);
   font-family:
     "Yu Mincho",
     "Hiragino Mincho ProN",
     serif;
-  font-size: 25px;
-  font-weight: 500;
-  line-height: 1.7;
-  letter-spacing: .05em;
+  font-size:22px;
+  margin:7px 0 2px;
+  font-weight:500;
 }
 
-.hero-title .accent {
-  display: block;
-  color: var(--pink);
-  margin-top: 2px;
-}
-
-.hero-description {
-  margin: 22px auto 0;
-  max-width: 340px;
-  color: var(--sub);
-  font-size: 13px;
-  line-height: 2;
-  letter-spacing: .03em;
-}
-
-.start-button {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 999px;
-  margin-top: 32px;
-  padding: 17px 20px;
-  background: var(--pink);
-  color: white;
-  font-size: 15px;
-  letter-spacing: .12em;
-  cursor: pointer;
-  box-shadow: 0 9px 24px rgba(110, 80, 75, .10);
-  transition: .2s;
-}
-
-.start-button:active {
-  transform: scale(.985);
-}
-
-.time {
-  margin-top: 15px;
-  color: #aaa09d;
-  font-size: 10px;
-  letter-spacing: .08em;
-}
-
-/* ----------------
-   QUESTION
----------------- */
-
-.question-wrap {
-  padding: 25px 0 55px;
-}
-
-.progress-area {
-  margin-top: 38px;
-  margin-bottom: 58px;
-}
-
-.progress-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--sub);
-  font-size: 10px;
-  letter-spacing: .14em;
-}
-
-.progress-track {
-  height: 3px;
-  background: #eee6e2;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-
-.progress-bar {
-  height: 100%;
-  background: var(--mint);
-  border-radius: 10px;
-  transition: width .35s ease;
-}
-
-.question-number {
-  text-align: center;
-  color: var(--pink);
-  font-family: Georgia, serif;
-  font-size: 11px;
-  letter-spacing: .25em;
-  margin-bottom: 18px;
-}
-
-.question-title {
-  margin: 0 auto 40px;
-  text-align: center;
+.diagnosis-title{
   font-family:
     "Yu Mincho",
     "Hiragino Mincho ProN",
     serif;
-  font-size: 21px;
-  font-weight: 500;
-  line-height: 1.8;
-  letter-spacing: .04em;
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:.04em;
 }
 
-.answers {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.small-line{
+  width:38px;
+  height:1px;
+  background:var(--pink);
+  opacity:.55;
+  margin:27px auto;
 }
 
-.answer {
-  width: 100%;
-  border: 1px solid var(--line);
-  background: rgba(255,255,255,.72);
-  border-radius: 16px;
-  padding: 17px 18px;
-  color: var(--text);
-  text-align: left;
-  font-size: 13px;
-  line-height: 1.65;
-  cursor: pointer;
-  transition: .2s;
+.description{
+  color:var(--sub);
+  font-size:12.5px;
+  line-height:1.95;
+  letter-spacing:.025em;
+  margin:0;
 }
 
-.answer:hover,
-.answer:active {
-  border-color: var(--pink);
-  background: #fff9f8;
+.start-btn{
+  width:78%;
+  max-width:310px;
+  border:0;
+  margin-top:31px;
+  padding:15px 18px;
+  border-radius:999px;
+  background:var(--pink);
+  color:#fff;
+  font-size:14px;
+  letter-spacing:.09em;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(96,70,68,.10);
 }
 
-.answer-letter {
-  display: inline-block;
-  color: var(--pink);
-  font-family: Georgia, serif;
-  margin-right: 8px;
-  font-size: 14px;
+.time{
+  margin-top:16px;
+  color:#B1A8A5;
+  font-size:10px;
+  letter-spacing:.04em;
 }
 
-/* ----------------
-   RESULT
----------------- */
 
-.result-wrap {
-  padding: 25px 0 70px;
+/* ---------- QUESTION ---------- */
+
+.quiz{
+  padding:28px 0 50px;
 }
 
-.result-header {
-  text-align: center;
-  margin-top: 35px;
-  margin-bottom: 25px;
+.quiz-brand{
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:17px;
+  letter-spacing:.08em;
+  margin-bottom:42px;
 }
 
-.result-card {
-  background: rgba(255,255,255,.78);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 36px 24px 28px;
-  text-align: center;
-  box-shadow: 0 14px 40px rgba(90,70,65,.06);
+.progress-head{
+  display:flex;
+  justify-content:space-between;
+  color:#9C918D;
+  font-size:10px;
+  letter-spacing:.13em;
 }
 
-.result-small {
-  color: var(--mint);
-  font-size: 11px;
-  letter-spacing: .14em;
+.progress-track{
+  height:3px;
+  background:#ECE5E2;
+  border-radius:10px;
+  margin-top:10px;
+  overflow:hidden;
 }
 
-.result-copy {
-  margin: 22px 0 5px;
+.progress-bar{
+  height:100%;
+  background:var(--mint);
+  transition:.3s;
+}
+
+.question-area{
+  margin-top:50px;
+}
+
+.question-no{
+  color:var(--pink);
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:10px;
+  letter-spacing:.23em;
+  margin-bottom:19px;
+}
+
+.question-title{
+  margin:0 0 35px;
+  text-align:center;
   font-family:
     "Yu Mincho",
     "Hiragino Mincho ProN",
     serif;
-  font-size: 22px;
-  line-height: 1.7;
-  font-weight: 500;
-  letter-spacing: .04em;
+  font-size:19px;
+  font-weight:500;
+  line-height:1.75;
+  letter-spacing:.035em;
 }
 
-.result-product {
-  margin: 4px 0 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 25px;
-  font-weight: 500;
+.answers{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
 }
 
-.result-description {
-  margin: 24px auto 0;
-  color: var(--sub);
-  font-size: 12.5px;
-  line-height: 2;
-  text-align: left;
+.answer{
+  width:100%;
+  padding:16px 17px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(255,255,255,.72);
+  color:var(--text);
+  text-align:left;
+  font-size:12.5px;
+  line-height:1.65;
+  cursor:pointer;
 }
 
-.product-button {
-  display: block;
-  text-decoration: none;
-  width: 100%;
-  margin-top: 28px;
-  padding: 16px 20px;
-  border-radius: 999px;
-  background: var(--pink);
-  color: white;
-  font-size: 14px;
-  letter-spacing: .1em;
-  box-shadow: 0 8px 20px rgba(100,75,70,.08);
+.answer:active{
+  background:#FBF3F2;
+  border-color:var(--pink);
 }
 
-.retry {
-  border: 0;
-  background: transparent;
-  color: var(--sub);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: 11px;
-  margin-top: 22px;
-  cursor: pointer;
+.answer-letter{
+  color:var(--pink);
+  font-family:Georgia,serif;
+  margin-right:7px;
 }
 
-/* ----------------
-   MOBILE
----------------- */
 
-@media (max-width: 480px) {
+/* ---------- RESULT ---------- */
 
-  .container {
-    width: calc(100% - 40px);
+.result{
+  padding:30px 0 60px;
+}
+
+.result-brand{
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:17px;
+  letter-spacing:.08em;
+  margin-bottom:42px;
+}
+
+.result-eyebrow{
+  text-align:center;
+  color:var(--mint);
+  font-size:10px;
+  letter-spacing:.18em;
+  margin-bottom:18px;
+}
+
+.result-card{
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:32px 23px 26px;
+  text-align:center;
+}
+
+.result-small{
+  color:var(--sub);
+  font-size:11px;
+  letter-spacing:.08em;
+}
+
+.result-copy{
+  margin:22px 0 5px;
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    serif;
+  font-size:20px;
+  font-weight:500;
+  line-height:1.7;
+}
+
+.result-product{
+  margin:3px 0 0;
+  font-family:Georgia,serif;
+  font-size:23px;
+  font-weight:500;
+}
+
+.result-description{
+  margin:23px 0 0;
+  color:var(--sub);
+  text-align:left;
+  font-size:12px;
+  line-height:1.95;
+}
+
+.product-btn{
+  display:block;
+  margin-top:26px;
+  padding:15px;
+  border-radius:999px;
+  background:var(--pink);
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:.07em;
+}
+
+.retry{
+  margin-top:20px;
+  border:0;
+  background:transparent;
+  color:#998F8B;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  font-size:10.5px;
+  cursor:pointer;
+}
+
+@media(max-width:380px){
+  .inner{
+    width:calc(100% - 36px);
   }
 
-  .brand {
-    padding-top: 28px;
+  .brand{
+    margin-bottom:42px;
   }
 
-  .brand-name {
-    font-size: 27px;
+  .catch{
+    font-size:17px;
   }
 
-  .brand-copy {
-    font-size: 9px;
-  }
-
-  .hero {
-    min-height: calc(100vh - 80px);
-    padding-top: 15px;
-  }
-
-  .flower {
-    transform: scale(.85);
-    margin-bottom: 16px;
-  }
-
-  .hero-title {
-    font-size: 22px;
-  }
-
-  .hero-description {
-    font-size: 12.5px;
-  }
-
-  .question-title {
-    font-size: 20px;
-  }
-
-  .result-copy {
-    font-size: 20px;
-  }
-
-  .result-product {
-    font-size: 23px;
+  .catch-accent,
+  .diagnosis-title{
+    font-size:20px;
   }
 }
 </style>
@@ -442,373 +395,393 @@ a {
 
 <body>
 
+
 <!-- TOP -->
-<section id="top" class="page active">
 
-  <header class="brand">
-    <h1 class="brand-name">Mint Veil</h1>
-    <div class="brand-copy">ママになっても、私らしく。</div>
-  </header>
+<section id="start" class="screen active">
 
-  <div class="hero">
-    <div class="container hero-inner">
+  <div class="top">
 
-      <div class="flower">
-        <span></span><span></span><span></span><span></span><span></span>
+    <div class="inner top-content">
+
+      <div class="brand">Mint Veil</div>
+
+      <div class="symbol"><span></span></div>
+
+      <div class="english">
+        STYLE DIAGNOSIS
       </div>
 
-      <span class="english">STYLE DIAGNOSIS</span>
+      <h1 class="catch">
 
-      <h2 class="hero-title">
-        今日は、どんな私でいたい？
-        <span class="accent">今の私にぴったりの服診断</span>
-      </h2>
+        ママになっても、私らしく。
 
-      <div class="mini-line"></div>
+        <span class="catch-accent">
+          「今の私」に似合う一着が見つかる
+        </span>
 
-      <p class="hero-description">
-        3つの質問に答えるだけで、<br>
+        <span class="diagnosis-title">
+          服診断
+        </span>
+
+      </h1>
+
+      <div class="small-line"></div>
+
+      <p class="description">
+        3つの質問に直感で答えるだけで、<br>
         今のあなたにぴったりの<br>
-        Mint Veilの一着をご提案します。
+        Mint Veilのスタイルをご提案します。
       </p>
 
-      <button class="start-button" onclick="startDiagnosis()">
-        診断をはじめる　→
+      <button class="start-btn" onclick="startDiagnosis()">
+        診断をはじめる
       </button>
 
-      <div class="time">3 QUESTIONS ・ 所要時間 約1分</div>
+      <div class="time">
+        所要時間：約1分
+      </div>
 
     </div>
+
   </div>
+
 </section>
 
 
-<!-- QUESTION -->
-<section id="question" class="page">
 
-  <header class="brand">
-    <h1 class="brand-name">Mint Veil</h1>
-    <div class="brand-copy">ママになっても、私らしく。</div>
-  </header>
+<!-- QUIZ -->
 
-  <div class="container question-wrap">
+<section id="quiz" class="screen">
 
-    <div class="progress-area">
-      <div class="progress-head">
-        <span>YOUR STYLE</span>
-        <span id="progressNumber">1 / 3</span>
-      </div>
+  <div class="inner quiz">
 
-      <div class="progress-track">
-        <div id="progressBar" class="progress-bar" style="width:33.33%"></div>
-      </div>
+    <div class="quiz-brand">
+      Mint Veil
     </div>
 
-    <div id="questionNumber" class="question-number">
-      QUESTION 01
+    <div class="progress-head">
+      <span>YOUR STYLE</span>
+      <span id="progressNumber">1 / 3</span>
     </div>
 
-    <h2 id="questionTitle" class="question-title"></h2>
+    <div class="progress-track">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
 
-    <div id="answers" class="answers"></div>
+
+    <div class="question-area">
+
+      <div id="questionNo" class="question-no">
+        QUESTION 01
+      </div>
+
+      <h2 id="questionTitle" class="question-title"></h2>
+
+      <div id="answers" class="answers"></div>
+
+    </div>
 
   </div>
+
 </section>
+
 
 
 <!-- RESULT -->
-<section id="result" class="page">
 
-  <header class="brand">
-    <h1 class="brand-name">Mint Veil</h1>
-    <div class="brand-copy">ママになっても、私らしく。</div>
-  </header>
+<section id="result" class="screen">
 
-  <div class="container result-wrap">
+  <div class="inner result">
 
-    <div class="result-header">
-      <span class="english">YOUR MINT VEIL STYLE</span>
+    <div class="result-brand">
+      Mint Veil
+    </div>
+
+    <div class="result-eyebrow">
+      YOUR MINT VEIL STYLE
     </div>
 
     <div class="result-card">
 
-      <div class="flower">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
+      <div class="symbol"><span></span></div>
 
       <div class="result-small">
         今のあなたにぴったりなのは
       </div>
 
-      <div class="mini-line"></div>
+      <div class="small-line"></div>
 
       <h2 id="resultCopy" class="result-copy"></h2>
 
       <h3 id="resultProduct" class="result-product"></h3>
 
-      <p id="resultDescription" class="result-description"></p>
+      <p id="resultDescription"
+         class="result-description"></p>
 
-      <a
-        id="productLink"
-        class="product-button"
-        href="#"
-      >
-        おすすめの一着を見る　→
+      <a id="productLink"
+         class="product-btn"
+         href="#">
+        おすすめを見る →
       </a>
 
-      <button class="retry" onclick="restartDiagnosis()">
+      <button class="retry"
+              onclick="restartDiagnosis()">
         もう一度診断する
       </button>
 
     </div>
+
   </div>
+
 </section>
+
 
 
 <script>
 
 const questions = [
 
-  {
-    title: "今、服を選ぶときに<br>いちばん大切にしたいことは？",
-    answers: [
-      {
-        text: "きちんと感があって、写真にも残したい",
-        type: "dress"
-      },
-      {
-        text: "普段のお出かけでも、おしゃれを楽しみたい",
-        type: "tunic"
-      },
-      {
-        text: "まずは気軽にMint Veilを試してみたい",
-        type: "rental"
-      }
-    ]
-  },
+{
+  title:
+    "今、服を選ぶときに<br>いちばん大切にしたいのは？",
 
-  {
-    title: "今、いちばん着ていきたい<br>シーンは？",
-    answers: [
-      {
-        text: "お宮参り・お食い初め・家族写真など特別な日",
-        type: "dress"
-      },
-      {
-        text: "ランチ・週末のお出かけ・家族との時間",
-        type: "tunic"
-      },
-      {
-        text: "予定がある日だけ、特別な一着を楽しみたい",
-        type: "rental"
-      }
-    ]
-  },
+  answers:[
+    {
+      text:"きちんと感があって、写真にも残したい",
+      type:"dress"
+    },
+    {
+      text:"いつものお出かけでも、おしゃれを楽しみたい",
+      type:"tunic"
+    },
+    {
+      text:"まずは気軽にMint Veilを試してみたい",
+      type:"rental"
+    }
+  ]
+},
 
-  {
-    title: "今のあなたの気持ちに<br>いちばん近いのは？",
-    answers: [
-      {
-        text: "大切な日のために、長く着たい一着を選びたい",
-        type: "dress"
-      },
-      {
-        text: "いつもの毎日に、少しときめきがほしい",
-        type: "tunic"
-      },
-      {
-        text: "購入する前に、まずは着てみたい",
-        type: "rental"
-      }
-    ]
-  }
+{
+  title:
+    "今、いちばん着ていきたい<br>シーンは？",
+
+  answers:[
+    {
+      text:"お宮参り・お食い初め・家族写真など",
+      type:"dress"
+    },
+    {
+      text:"友人とのランチ・家族とのお出かけ",
+      type:"tunic"
+    },
+    {
+      text:"予定がある日だけ、特別な一着を楽しみたい",
+      type:"rental"
+    }
+  ]
+},
+
+{
+  title:
+    "今の気持ちに<br>いちばん近いのは？",
+
+  answers:[
+    {
+      text:"大切な日のために、長く着たい一着を選びたい",
+      type:"dress"
+    },
+    {
+      text:"いつもの毎日に、少しときめきがほしい",
+      type:"tunic"
+    },
+    {
+      text:"購入する前に、まずは実際に着てみたい",
+      type:"rental"
+    }
+  ]
+}
 
 ];
 
 
 const results = {
 
-  dress: {
-    copy: "大切な日の私を、もっと私らしく。",
-    product: "Bloom Dress",
-    description:
-      "お宮参りやお食い初め、家族写真など、大切な日の一着を探しているあなたへ。きちんと感がありながら、授乳期のお出かけにも寄り添うワンピースです。",
-    link:
-      "https://shop.mintveil.com/categories/7471851"
-  },
+dress:{
+  copy:"大切な日の私を、もっと私らしく。",
+  product:"Bloom Dress",
+  description:
+    "お宮参りやお食い初め、家族写真など、大切な日の一着を探しているあなたへ。きちんと感と華やかさを楽しみながら、授乳期のお出かけにも寄り添うワンピースです。",
+  link:
+    "https://shop.mintveil.com/categories/7471851"
+},
 
-  tunic: {
-    copy: "いつもの私に、ときめきを。",
-    product: "Blossom Tunic",
-    description:
-      "ママになっても、おしゃれをもっと自由に楽しみたいあなたへ。ランチや週末のお出かけなど、いつもの一日を少し特別にしてくれる一着です。",
-    link:
-      "https://shop.mintveil.com/categories/7471855"
-  },
+tunic:{
+  copy:"いつもの私に、ときめきを。",
+  product:"Blossom Tunic",
+  description:
+    "ママになっても、おしゃれをもっと自由に楽しみたいあなたへ。ランチや家族とのお出かけなど、いつもの一日を少し特別にしてくれる一着です。",
+  link:
+    "https://shop.mintveil.com/categories/7471855"
+},
 
-  rental: {
-    copy: "必要なときに、着たい一着を。",
-    product: "Mint Veil RENTAL",
-    description:
-      "気になる一着をまずは着てみたい方や、特別な日のために楽しみたいあなたへ。Mint Veilのお洋服を気軽に体験できるレンタルサービスです。",
-    link:
-      "https://shop.mintveil.com/categories/7483810"
-  }
+rental:{
+  copy:"必要なときに、着たい一着を。",
+  product:"Mint Veil RENTAL",
+  description:
+    "気になる一着をまずは着てみたい方や、特別な日のために楽しみたいあなたへ。Mint Veilのお洋服を気軽に体験できるレンタルサービスです。",
+  link:
+    "https://shop.mintveil.com/categories/7483810"
+}
 
 };
 
 
-let currentQuestion = 0;
+let current = 0;
 
 let scores = {
-  dress: 0,
-  tunic: 0,
-  rental: 0
+  dress:0,
+  tunic:0,
+  rental:0
 };
 
 
-function showPage(id) {
+function show(id){
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
+  document.querySelectorAll(".screen")
+    .forEach(el => el.classList.remove("active"));
 
-  document.getElementById(id).classList.add("active");
+  document.getElementById(id)
+    .classList.add("active");
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo(0,0);
 }
 
 
-function startDiagnosis() {
+function startDiagnosis(){
 
-  currentQuestion = 0;
+  current=0;
 
-  scores = {
-    dress: 0,
-    tunic: 0,
-    rental: 0
+  scores={
+    dress:0,
+    tunic:0,
+    rental:0
   };
 
-  showPage("question");
+  show("quiz");
+
   renderQuestion();
 }
 
 
-function renderQuestion() {
+function renderQuestion(){
 
-  const q = questions[currentQuestion];
+  const q=questions[current];
 
-  document.getElementById("questionNumber").textContent =
-    "QUESTION 0" + (currentQuestion + 1);
+  document.getElementById("progressNumber")
+    .textContent=(current+1)+" / "+questions.length;
 
-  document.getElementById("progressNumber").textContent =
-    (currentQuestion + 1) + " / 3";
+  document.getElementById("progressBar")
+    .style.width=
+      ((current+1)/questions.length*100)+"%";
 
-  document.getElementById("progressBar").style.width =
-    ((currentQuestion + 1) / questions.length * 100) + "%";
+  document.getElementById("questionNo")
+    .textContent=
+      "QUESTION 0"+(current+1);
 
-  document.getElementById("questionTitle").innerHTML =
-    q.title;
+  document.getElementById("questionTitle")
+    .innerHTML=q.title;
 
-  const answers = document.getElementById("answers");
+  const area=
+    document.getElementById("answers");
 
-  answers.innerHTML = "";
+  area.innerHTML="";
 
-  q.answers.forEach((answer, index) => {
 
-    const button = document.createElement("button");
+  q.answers.forEach((answer,index)=>{
 
-    button.className = "answer";
+    const btn=
+      document.createElement("button");
 
-    button.innerHTML =
-      '<span class="answer-letter">' +
-      String.fromCharCode(65 + index) +
-      '.</span>' +
+    btn.className="answer";
+
+    btn.innerHTML=
+      '<span class="answer-letter">'+
+      String.fromCharCode(65+index)+
+      '.</span>'+
       answer.text;
 
-    button.onclick = function() {
-      selectAnswer(answer.type);
+    btn.onclick=()=>{
+      choose(answer.type);
     };
 
-    answers.appendChild(button);
+    area.appendChild(btn);
   });
+
 }
 
 
-function selectAnswer(type) {
+function choose(type){
 
   scores[type]++;
 
-  currentQuestion++;
+  current++;
 
-  if (currentQuestion < questions.length) {
+  if(current<questions.length){
 
     renderQuestion();
+    window.scrollTo(0,0);
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-  } else {
+  }else{
 
     showResult();
   }
 }
 
 
-function showResult() {
+function showResult(){
 
-  let highest = Math.max(
-    scores.dress,
-    scores.tunic,
-    scores.rental
-  );
+  const max=
+    Math.max(
+      scores.dress,
+      scores.tunic,
+      scores.rental
+    );
 
   let winner;
 
-  /* 同点の場合は最後の回答だけで
-     不自然に決まらないよう優先順位を設定 */
-  if (scores.tunic === highest) {
-    winner = "tunic";
-  } else if (scores.dress === highest) {
-    winner = "dress";
-  } else {
-    winner = "rental";
+  if(scores.tunic===max){
+    winner="tunic";
+  }
+  else if(scores.dress===max){
+    winner="dress";
+  }
+  else{
+    winner="rental";
   }
 
-  const result = results[winner];
 
-  document.getElementById("resultCopy").textContent =
-    result.copy;
+  const r=results[winner];
 
-  document.getElementById("resultProduct").textContent =
-    result.product;
+  document.getElementById("resultCopy")
+    .textContent=r.copy;
 
-  document.getElementById("resultDescription").textContent =
-    result.description;
+  document.getElementById("resultProduct")
+    .textContent=r.product;
 
-  document.getElementById("productLink").href =
-    result.link;
+  document.getElementById("resultDescription")
+    .textContent=r.description;
 
-  showPage("result");
+  document.getElementById("productLink")
+    .href=r.link;
+
+  show("result");
 }
 
 
-function restartDiagnosis() {
+function restartDiagnosis(){
 
-  currentQuestion = 0;
-
-  scores = {
-    dress: 0,
-    tunic: 0,
-    rental: 0
-  };
-
-  showPage("top");
+  show("start");
 }
 
 </script>
