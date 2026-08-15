@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>今の私にぴったりの服診断｜Mint Veil</title>
 
   <style>
@@ -38,6 +39,7 @@
       font-size: 14px;
       letter-spacing: .08em;
       margin-bottom: 10px;
+      font-weight: 600;
     }
 
     h1 {
@@ -110,6 +112,7 @@
         opacity: 0;
         transform: translateY(5px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -191,8 +194,8 @@
         serif;
       font-size: 29px;
       font-weight: 600;
-      line-height: 1.5;
-      margin: 0 0 14px;
+      line-height: 1.55;
+      margin: 0 0 18px;
       color: #545454;
     }
 
@@ -201,14 +204,15 @@
       line-height: 1.9;
       font-size: 15px;
       font-weight: 600;
-      margin: 0 auto 28px;
+      margin: 0 auto 30px;
+      color: #646464;
     }
 
     .product-card {
       background: #fff;
       border: 1px solid #f0dddd;
       border-radius: 24px;
-      padding: 28px 22px;
+      padding: 30px 22px;
       box-shadow: 0 10px 35px rgba(95,70,70,.07);
     }
 
@@ -217,7 +221,7 @@
       font-size: 14px;
       color: #a88288;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .product-name {
@@ -303,6 +307,10 @@
         font-size: 15px;
       }
 
+      .result-title {
+        font-size: 27px;
+      }
+
       .product-name {
         font-size: 27px;
       }
@@ -315,6 +323,7 @@
   <main class="container">
 
     <div id="intro">
+
       <div class="top-label">
         今日は、どんな私でいたい？
       </div>
@@ -330,12 +339,16 @@
         3つの質問で、<br>
         今日のあなたに合う一着をご提案します。
       </p>
+
     </div>
 
     <div id="quiz">
 
       <div class="progress-wrap">
-        <div class="progress-text" id="progressText">
+
+        <div
+          class="progress-text"
+          id="progressText">
           QUESTION 1 / 3
         </div>
 
@@ -345,6 +358,7 @@
             id="progressBar">
           </div>
         </div>
+
       </div>
 
       <!-- Q1 -->
@@ -391,6 +405,7 @@
           </button>
 
         </div>
+
       </section>
 
       <!-- Q2 -->
@@ -437,6 +452,7 @@
           </button>
 
         </div>
+
       </section>
 
       <!-- Q3 -->
@@ -483,6 +499,7 @@
           </button>
 
         </div>
+
       </section>
 
     </div>
@@ -552,274 +569,274 @@
 
   </main>
 
-<script>
+  <script>
 
-  const scores = {
-    refresh: 0,
-    fashion: 0,
-    daily: 0,
-    special: 0,
-    nursing: 0
-  };
+    const scores = {
+      refresh: 0,
+      fashion: 0,
+      daily: 0,
+      special: 0,
+      nursing: 0
+    };
 
-  let currentQuestion = 1;
+    let currentQuestion = 1;
 
-  const results = {
+    const results = {
 
-    special: {
-      title:
-        "今日は、少し特別な私で。",
-      product:
-        "Bloom Dress",
-      copy:
-        "お宮参りやお食い初め、家族写真など。今しかない時間を、私らしい一着と一緒に。",
-      desc:
-        "きちんと感がありながら、授乳もしやすい一着。写真に残る日にもおすすめです。",
-      link:
-        "YOUR_BLOOM_DRESS_URL"
-    },
+      special: {
+        title:
+          "今日は、少し特別な私で。",
+        product:
+          "Bloom Dress",
+        copy:
+          "お宮参りやお食い初め、家族写真など。今しかない時間を、私らしい一着と一緒に。",
+        desc:
+          "きちんと感がありながら、授乳もしやすい一着。写真に残る日にもおすすめです。",
+        link:
+          "YOUR_BLOOM_DRESS_URL"
+      },
 
-    fashion: {
-      title:
-        "今日は、おしゃれを楽しむ日。",
-      product:
-        "Blossom Tunic",
-      copy:
-        "友達とのランチやショッピング。ほんの少しおしゃれをするだけで、いつもの一日が変わる。",
-      desc:
-        "甘さのあるデザインと、授乳しやすい仕様。デニム合わせで普段のお出かけにも。",
-      link:
-        "YOUR_BLOSSOM_TUNIC_URL"
-    },
+      fashion: {
+        title:
+          "今日は、おしゃれを楽しむ日。",
+        product:
+          "Blossom Tunic",
+        copy:
+          "友達とのランチやショッピング。ほんの少しおしゃれをするだけで、いつもの一日が変わる。",
+        desc:
+          "甘さのあるデザインと、授乳しやすい仕様。デニム合わせで普段のお出かけにも。",
+        link:
+          "YOUR_BLOSSOM_TUNIC_URL"
+      },
 
-    nursing: {
-      title:
-        "今日は、ラクもおしゃれも。",
-      product:
-        "Bloom Dress",
-      copy:
-        "授乳しやすさは大切。でも、それだけで服を選びたくないあなたへ。",
-      desc:
-        "見た目は普通のおしゃれなワンピース。授乳しやすい機能を、さりげなく取り入れています。",
-      link:
-        "YOUR_BLOOM_DRESS_URL"
-    },
+      nursing: {
+        title:
+          "今日は、ラクもおしゃれも。",
+        product:
+          "Bloom Dress",
+        copy:
+          "授乳しやすさは大切。でも、それだけで服を選びたくないあなたへ。",
+        desc:
+          "見た目は普通のおしゃれなワンピース。授乳しやすい機能を、さりげなく取り入れています。",
+        link:
+          "YOUR_BLOOM_DRESS_URL"
+      },
 
-    daily: {
-      title:
-        "今日は、気負わず私らしく。",
-      product:
-        "Blossom Tunic",
-      copy:
-        "近所へのお出かけや家族との時間。頑張りすぎず、でも少し気分が上がる一着を。",
-      desc:
-        "パンツと合わせるだけでコーデが決まり、授乳期の日常にも取り入れやすいアイテムです。",
-      link:
-        "YOUR_BLOSSOM_TUNIC_URL"
-    },
+      daily: {
+        title:
+          "今日は、気負わず私らしく。",
+        product:
+          "Blossom Tunic",
+        copy:
+          "近所へのお出かけや家族との時間。頑張りすぎず、でも少し気分が上がる一着を。",
+        desc:
+          "パンツと合わせるだけでコーデが決まり、授乳期の日常にも取り入れやすいアイテムです。",
+        link:
+          "YOUR_BLOSSOM_TUNIC_URL"
+      },
 
-    refresh: {
-      title:
-        "今日は、ちょっと私を楽しもう。",
-      product:
-        "Blossom Tunic",
-      copy:
-        "少しお出かけして、気分転換したい。そんな日に選びたい一着。",
-      desc:
-        "いつものパンツに合わせるだけ。ママの日常に、少しのときめきを。",
-      link:
-        "YOUR_BLOSSOM_TUNIC_URL"
-    }
+      refresh: {
+        title:
+          "今日は、ちょっと私を楽しもう。",
+        product:
+          "Blossom Tunic",
+        copy:
+          "少しお出かけして、気分転換したい。そんな日に選びたい一着。",
+        desc:
+          "いつものパンツに合わせるだけ。ママの日常に、少しのときめきを。",
+        link:
+          "YOUR_BLOSSOM_TUNIC_URL"
+      }
 
-  };
+    };
 
-  document
-    .querySelectorAll(".answer-btn")
-    .forEach(button => {
+    document
+      .querySelectorAll(".answer-btn")
+      .forEach(button => {
 
-      button.addEventListener(
-        "click",
-        function () {
+        button.addEventListener(
+          "click",
+          function () {
 
-          const type =
-            this.dataset.score;
+            const type =
+              this.dataset.score;
 
-          scores[type]++;
+            scores[type]++;
 
-          if (currentQuestion < 3) {
+            if (currentQuestion < 3) {
 
-            document
-              .querySelector(
-                `.question[data-question="${currentQuestion}"]`
-              )
-              .classList
-              .remove("active");
+              document
+                .querySelector(
+                  `.question[data-question="${currentQuestion}"]`
+                )
+                .classList
+                .remove("active");
 
-            currentQuestion++;
+              currentQuestion++;
 
-            document
-              .querySelector(
-                `.question[data-question="${currentQuestion}"]`
-              )
-              .classList
-              .add("active");
+              document
+                .querySelector(
+                  `.question[data-question="${currentQuestion}"]`
+                )
+                .classList
+                .add("active");
 
-            updateProgress();
+              updateProgress();
 
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth"
-            });
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+              });
 
-          } else {
+            } else {
 
-            showResult();
+              showResult();
+
+            }
 
           }
-
-        }
-      );
-
-    });
-
-  function updateProgress() {
-
-    document.getElementById(
-      "progressText"
-    ).textContent =
-      `QUESTION ${currentQuestion} / 3`;
-
-    document.getElementById(
-      "progressBar"
-    ).style.width =
-      `${currentQuestion / 3 * 100}%`;
-
-  }
-
-  function showResult() {
-
-    const priority = [
-      "special",
-      "fashion",
-      "nursing",
-      "daily",
-      "refresh"
-    ];
-
-    const maxScore =
-      Math.max(
-        ...Object.values(scores)
-      );
-
-    const tied =
-      priority.filter(
-        key =>
-          scores[key] === maxScore
-      );
-
-    const resultType =
-      tied[0] || "refresh";
-
-    const result =
-      results[resultType];
-
-    document.getElementById(
-      "quiz"
-    ).style.display =
-      "none";
-
-    document.getElementById(
-      "intro"
-    ).style.display =
-      "none";
-
-    document.getElementById(
-      "result"
-    ).style.display =
-      "block";
-
-    document.getElementById(
-      "resultTitle"
-    ).textContent =
-      result.title;
-
-    document.getElementById(
-      "resultCopy"
-    ).textContent =
-      result.copy;
-
-    document.getElementById(
-      "productName"
-    ).textContent =
-      result.product;
-
-    document.getElementById(
-      "productDesc"
-    ).textContent =
-      result.desc;
-
-    document.getElementById(
-      "productLink"
-    ).href =
-      result.link;
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-  }
-
-  function restartQuiz() {
-
-    Object
-      .keys(scores)
-      .forEach(key => {
-        scores[key] = 0;
-      });
-
-    currentQuestion = 1;
-
-    document.getElementById(
-      "result"
-    ).style.display =
-      "none";
-
-    document.getElementById(
-      "quiz"
-    ).style.display =
-      "block";
-
-    document.getElementById(
-      "intro"
-    ).style.display =
-      "block";
-
-    document
-      .querySelectorAll(".question")
-      .forEach(question => {
-        question.classList.remove(
-          "active"
         );
+
       });
 
-    document
-      .querySelector(
-        '.question[data-question="1"]'
-      )
-      .classList
-      .add("active");
+    function updateProgress() {
 
-    updateProgress();
+      document.getElementById(
+        "progressText"
+      ).textContent =
+        `QUESTION ${currentQuestion} / 3`;
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+      document.getElementById(
+        "progressBar"
+      ).style.width =
+        `${currentQuestion / 3 * 100}%`;
 
-  }
+    }
 
-</script>
+    function showResult() {
+
+      const priority = [
+        "special",
+        "fashion",
+        "nursing",
+        "daily",
+        "refresh"
+      ];
+
+      const maxScore =
+        Math.max(
+          ...Object.values(scores)
+        );
+
+      const tied =
+        priority.filter(
+          key =>
+            scores[key] === maxScore
+        );
+
+      const resultType =
+        tied[0] || "refresh";
+
+      const result =
+        results[resultType];
+
+      document.getElementById(
+        "quiz"
+      ).style.display =
+        "none";
+
+      document.getElementById(
+        "intro"
+      ).style.display =
+        "none";
+
+      document.getElementById(
+        "result"
+      ).style.display =
+        "block";
+
+      document.getElementById(
+        "resultTitle"
+      ).textContent =
+        result.title;
+
+      document.getElementById(
+        "resultCopy"
+      ).textContent =
+        result.copy;
+
+      document.getElementById(
+        "productName"
+      ).textContent =
+        result.product;
+
+      document.getElementById(
+        "productDesc"
+      ).textContent =
+        result.desc;
+
+      document.getElementById(
+        "productLink"
+      ).href =
+        result.link;
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+    function restartQuiz() {
+
+      Object
+        .keys(scores)
+        .forEach(key => {
+          scores[key] = 0;
+        });
+
+      currentQuestion = 1;
+
+      document.getElementById(
+        "result"
+      ).style.display =
+        "none";
+
+      document.getElementById(
+        "quiz"
+      ).style.display =
+        "block";
+
+      document.getElementById(
+        "intro"
+      ).style.display =
+        "block";
+
+      document
+        .querySelectorAll(".question")
+        .forEach(question => {
+          question.classList.remove(
+            "active"
+          );
+        });
+
+      document
+        .querySelector(
+          '.question[data-question="1"]'
+        )
+        .classList
+        .add("active");
+
+      updateProgress();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+  </script>
 
 </body>
 </html>
