@@ -30,7 +30,7 @@
     .container {
       width: min(92%, 680px);
       margin: 0 auto;
-      padding: 36px 0 60px;
+      padding: 34px 0 60px;
     }
 
     .top-label {
@@ -50,7 +50,7 @@
       font-size: clamp(28px, 7vw, 42px);
       font-weight: 500;
       line-height: 1.45;
-      color: #4f4f4f;
+      color: #545454;
     }
 
     .pink-line {
@@ -66,6 +66,7 @@
       font-size: 15px;
       line-height: 1.9;
       margin: 0 auto 34px;
+      font-weight: 600;
     }
 
     .progress-wrap {
@@ -76,6 +77,8 @@
       text-align: center;
       font-size: 13px;
       margin-bottom: 8px;
+      font-weight: 700;
+      color: #8d767a;
     }
 
     .progress {
@@ -128,10 +131,10 @@
         "Hiragino Mincho ProN",
         serif;
       font-size: 24px;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.6;
       margin: 0 0 24px;
-      color: #505050;
+      color: #545454;
     }
 
     .answers {
@@ -142,12 +145,12 @@
     .answer-btn {
       width: 100%;
       border: 1px solid #ead4d6;
-      background: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.94);
       border-radius: 18px;
       padding: 18px 16px;
       color: #545454;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.6;
       text-align: left;
       cursor: pointer;
@@ -173,10 +176,11 @@
 
     .result-label {
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       color: #b17e86;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      letter-spacing: .08em;
     }
 
     .result-title {
@@ -185,17 +189,18 @@
         "Yu Mincho",
         "Hiragino Mincho ProN",
         serif;
-      font-size: 30px;
-      font-weight: 500;
+      font-size: 29px;
+      font-weight: 600;
       line-height: 1.5;
-      margin: 0 0 12px;
-      color: #4f4f4f;
+      margin: 0 0 14px;
+      color: #545454;
     }
 
     .result-copy {
       text-align: center;
       line-height: 1.9;
       font-size: 15px;
+      font-weight: 600;
       margin: 0 auto 28px;
     }
 
@@ -203,17 +208,16 @@
       background: #fff;
       border: 1px solid #f0dddd;
       border-radius: 24px;
-      padding: 20px;
+      padding: 28px 22px;
       box-shadow: 0 10px 35px rgba(95,70,70,.07);
     }
 
-    .product-image {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 17px;
-      background: #f8f3f2;
-      margin-bottom: 18px;
+    .recommend-label {
+      text-align: center;
+      font-size: 14px;
+      color: #a88288;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .product-name {
@@ -221,16 +225,20 @@
         "Yu Mincho",
         "Hiragino Mincho ProN",
         serif;
-      font-size: 25px;
-      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 600;
+      margin: 0 0 14px;
       text-align: center;
+      color: #545454;
     }
 
     .product-desc {
-      font-size: 14px;
-      line-height: 1.85;
+      font-size: 15px;
+      line-height: 1.9;
       text-align: center;
-      margin: 0 0 20px;
+      font-weight: 600;
+      margin: 0 0 24px;
+      color: #646464;
     }
 
     .cta {
@@ -276,6 +284,8 @@
         "Hiragino Mincho ProN",
         serif;
       font-size: 17px;
+      font-weight: 600;
+      color: #545454;
     }
 
     @media (max-width: 480px) {
@@ -292,6 +302,10 @@
         padding: 17px 15px;
         font-size: 15px;
       }
+
+      .product-name {
+        font-size: 27px;
+      }
     }
   </style>
 </head>
@@ -301,7 +315,9 @@
   <main class="container">
 
     <div id="intro">
-      <div class="top-label">今日は、どんな私でいたい？</div>
+      <div class="top-label">
+        今日は、どんな私でいたい？
+      </div>
 
       <h1>
         今の私にぴったりの<br>
@@ -331,13 +347,14 @@
         </div>
       </div>
 
-
       <!-- Q1 -->
       <section
         class="question active"
         data-question="1">
 
-        <div class="question-num">QUESTION 01</div>
+        <div class="question-num">
+          QUESTION 01
+        </div>
 
         <h2>
           今日は、どんな気分？
@@ -376,13 +393,14 @@
         </div>
       </section>
 
-
       <!-- Q2 -->
       <section
         class="question"
         data-question="2">
 
-        <div class="question-num">QUESTION 02</div>
+        <div class="question-num">
+          QUESTION 02
+        </div>
 
         <h2>
           今日は、どんな予定？
@@ -421,13 +439,14 @@
         </div>
       </section>
 
-
       <!-- Q3 -->
       <section
         class="question"
         data-question="3">
 
-        <div class="question-num">QUESTION 03</div>
+        <div class="question-num">
+          QUESTION 03
+        </div>
 
         <h2>
           服選びで、一番大切なのは？
@@ -468,7 +487,6 @@
 
     </div>
 
-
     <!-- RESULT -->
     <section id="result">
 
@@ -488,11 +506,9 @@
 
       <div class="product-card">
 
-        <img
-          id="productImage"
-          class="product-image"
-          src=""
-          alt="おすすめ商品">
+        <div class="recommend-label">
+          今日のあなたにおすすめ
+        </div>
 
         <h3
           class="product-name"
@@ -529,14 +545,12 @@
 
     </section>
 
-
     <div class="footer-message">
       ママになっても、私らしく。<br>
       今日の私を、少し楽しもう。
     </div>
 
   </main>
-
 
 <script>
 
@@ -550,76 +564,74 @@
 
   let currentQuestion = 1;
 
-
   const results = {
 
     special: {
-      title: "今日は、少し特別な私で。",
-      product: "Bloom Dress",
+      title:
+        "今日は、少し特別な私で。",
+      product:
+        "Bloom Dress",
       copy:
         "お宮参りやお食い初め、家族写真など。今しかない時間を、私らしい一着と一緒に。",
       desc:
         "きちんと感がありながら、授乳もしやすい一着。写真に残る日にもおすすめです。",
-      image:
-        "YOUR_BLOOM_DRESS_IMAGE_URL",
       link:
         "YOUR_BLOOM_DRESS_URL"
     },
 
     fashion: {
-      title: "今日は、おしゃれを楽しむ日。",
-      product: "Blossom Tunic",
+      title:
+        "今日は、おしゃれを楽しむ日。",
+      product:
+        "Blossom Tunic",
       copy:
         "友達とのランチやショッピング。ほんの少しおしゃれをするだけで、いつもの一日が変わる。",
       desc:
         "甘さのあるデザインと、授乳しやすい仕様。デニム合わせで普段のお出かけにも。",
-      image:
-        "YOUR_BLOSSOM_TUNIC_IMAGE_URL",
       link:
         "YOUR_BLOSSOM_TUNIC_URL"
     },
 
     nursing: {
-      title: "今日は、ラクもおしゃれも。",
-      product: "Bloom Dress",
+      title:
+        "今日は、ラクもおしゃれも。",
+      product:
+        "Bloom Dress",
       copy:
         "授乳しやすさは大切。でも、それだけで服を選びたくないあなたへ。",
       desc:
         "見た目は普通のおしゃれなワンピース。授乳しやすい機能を、さりげなく取り入れています。",
-      image:
-        "YOUR_BLOOM_DRESS_IMAGE_URL",
       link:
         "YOUR_BLOOM_DRESS_URL"
     },
 
     daily: {
-      title: "今日は、気負わず私らしく。",
-      product: "Blossom Tunic",
+      title:
+        "今日は、気負わず私らしく。",
+      product:
+        "Blossom Tunic",
       copy:
         "近所へのお出かけや家族との時間。頑張りすぎず、でも少し気分が上がる一着を。",
       desc:
         "パンツと合わせるだけでコーデが決まり、授乳期の日常にも取り入れやすいアイテムです。",
-      image:
-        "YOUR_BLOSSOM_TUNIC_IMAGE_URL",
       link:
         "YOUR_BLOSSOM_TUNIC_URL"
     },
 
     refresh: {
-      title: "今日は、ちょっと私を楽しもう。",
-      product: "Blossom Tunic",
+      title:
+        "今日は、ちょっと私を楽しもう。",
+      product:
+        "Blossom Tunic",
       copy:
         "少しお出かけして、気分転換したい。そんな日に選びたい一着。",
       desc:
         "いつものパンツに合わせるだけ。ママの日常に、少しのときめきを。",
-      image:
-        "YOUR_BLOSSOM_TUNIC_IMAGE_URL",
       link:
         "YOUR_BLOSSOM_TUNIC_URL"
     }
 
   };
-
 
   document
     .querySelectorAll(".answer-btn")
@@ -670,7 +682,6 @@
 
     });
 
-
   function updateProgress() {
 
     document.getElementById(
@@ -685,34 +696,7 @@
 
   }
 
-
   function showResult() {
-
-    let resultType = "refresh";
-    let highestScore = -1;
-
-    Object
-      .keys(scores)
-      .forEach(key => {
-
-        if (scores[key] > highestScore) {
-
-          highestScore =
-            scores[key];
-
-          resultType =
-            key;
-
-        }
-
-      });
-
-
-    /*
-      同点の場合は、
-      「special → fashion → nursing → daily → refresh」
-      の優先順位にします。
-    */
 
     const priority = [
       "special",
@@ -723,34 +707,36 @@
     ];
 
     const maxScore =
-      Math.max(...Object.values(scores));
+      Math.max(
+        ...Object.values(scores)
+      );
 
     const tied =
       priority.filter(
-        key => scores[key] === maxScore
+        key =>
+          scores[key] === maxScore
       );
 
-    if (tied.length) {
-      resultType = tied[0];
-    }
-
+    const resultType =
+      tied[0] || "refresh";
 
     const result =
       results[resultType];
 
-
     document.getElementById(
       "quiz"
-    ).style.display = "none";
+    ).style.display =
+      "none";
 
     document.getElementById(
       "intro"
-    ).style.display = "none";
+    ).style.display =
+      "none";
 
     document.getElementById(
       "result"
-    ).style.display = "block";
-
+    ).style.display =
+      "block";
 
     document.getElementById(
       "resultTitle"
@@ -773,15 +759,9 @@
       result.desc;
 
     document.getElementById(
-      "productImage"
-    ).src =
-      result.image;
-
-    document.getElementById(
       "productLink"
     ).href =
       result.link;
-
 
     window.scrollTo({
       top: 0,
@@ -789,7 +769,6 @@
     });
 
   }
-
 
   function restartQuiz() {
 
@@ -801,19 +780,20 @@
 
     currentQuestion = 1;
 
-
     document.getElementById(
       "result"
-    ).style.display = "none";
+    ).style.display =
+      "none";
 
     document.getElementById(
       "quiz"
-    ).style.display = "block";
+    ).style.display =
+      "block";
 
     document.getElementById(
       "intro"
-    ).style.display = "block";
-
+    ).style.display =
+      "block";
 
     document
       .querySelectorAll(".question")
